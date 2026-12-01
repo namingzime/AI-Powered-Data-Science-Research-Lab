@@ -20,7 +20,7 @@ python -m streamlit run apps/text-metrics-demo/app.py --server.port 8502
 Open http://localhost:8501 and http://localhost:8502.
 
 - **Data Profile:** Select **Quality stress test**. Expect 7 rows, 2 missing cells, and 2 rows in a duplicate group. Enable **Show flagged rows only** to see 4 records.
-- **Text Metrics:** Select **Duplicate text**. Expect 1.000 for the identical pair and 0.000 for the other two pairs. Switch to **Topic overlap** and change the token size to compare feature definitions.
+- **Text Metrics:** Select **Duplicate text**. Expect 1.000 for the identical pair and 0.000 for the other two pairs. Switch to **Topic overlap** and change the token size to compare feature definitions. Open **Why this score?** to see the shared terms and their contributions for any pair.
 
 ## Extend the template
 

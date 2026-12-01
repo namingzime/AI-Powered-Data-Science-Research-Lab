@@ -41,3 +41,26 @@ second_pair.metric("Text 1 vs. Text 3", f"{scores[0, 2]:.3f}")
 third_pair.metric("Text 2 vs. Text 3", f"{scores[1, 2]:.3f}")
 st.dataframe(pd.DataFrame(scores, index=labels, columns=labels).round(3), width="stretch")
 st.caption("TF-IDF cosine similarity reflects overlap in the selected tokens. A score of 1 indicates identical vectors.")
+
+with st.expander("Why this score?"):
+    left, right = st.selectbox(
+        "Text pair", [(0, 1), (0, 2), (1, 2)],
+        format_func=lambda pair: f"{labels[pair[0]]} vs. {labels[pair[1]]}",
+    )
+    features = vectorizer.get_feature_names_out()
+    # 向量已经按 L2 范数归一化，共同词项的乘积之和等于余弦相似度。
+    shared = vectors[left].multiply(vectors[right]).tocoo()
+    contributions = sorted(
+        ((features[column], float(value)) for column, value in zip(shared.col, shared.data) if value > 0),
+        key=lambda item: (-item[1], item[0]),
+    )
+    if contributions:
+        st.dataframe(
+            pd.DataFrame(contributions, columns=["Shared term", "Contribution"]),
+            column_config={"Contribution": st.column_config.NumberColumn(format="%.6f")},
+            width="stretch",
+            hide_index=True,
+        )
+        st.caption(f"Sum of term contributions: {sum(value for _, value in contributions):.6f}")
+    else:
+        st.info("No shared terms. Cosine similarity is 0.")
