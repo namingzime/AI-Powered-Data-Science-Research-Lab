@@ -1,9 +1,3 @@
-# Data Profile Demo (App 1)
+# Data Profile
 
-A standalone Streamlit example that profiles a tiny, generated table. It does not read local files or connect to external services.
-
-Run from the repository root:
-
-```bash
-streamlit run apps/data-profile-demo/app.py
-```
+From the repository root, run `python -m streamlit run apps/data-profile-demo/app.py --server.port 8501`. Switch sample datasets and filter to records with missing cells or full-row duplicates. Expand the summary for descriptive statistics and sector counts.

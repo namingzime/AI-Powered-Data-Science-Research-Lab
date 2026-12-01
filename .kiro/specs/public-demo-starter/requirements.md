@@ -1,18 +1,6 @@
-# Requirements: Public Demo Starter
+# Requirements
 
-## Goal
-Provide a minimal public repository that demonstrates a clean two-application layout.
-
-## Requirements
-1. The repository contains exactly two independent demo app folders under `apps/`.
-2. Each app has its own README and runnable Streamlit entry point.
-3. Examples use only synthetic or hard-coded public-safe sample content.
-4. A root-level `.kiro/` directory is tracked by Git.
-5. A visible MIT license is included.
-6. Private data, unpublished research code, manuscripts, credentials, and personal information are excluded.
-
-## Acceptance checks
-- `apps/data-profile-demo/app.py` exists.
-- `apps/text-metrics-demo/app.py` exists.
-- `.kiro/steering/` and this spec are committed.
-- `.gitignore` does not exclude `.kiro/`.
+1. Provide a shared page shell and two independently runnable Streamlit apps.
+2. Data Profile must report missing cells and all rows belonging to a full-row duplicate group. The flagged filter must include both types of record.
+3. Text Metrics must compute a symmetric pairwise TF-IDF cosine similarity matrix. The duplicate example must score 1 for the identical pair.
+4. The apps must use built-in sample inputs and local computation. The repository must include a visible MIT license and root-level Kiro guidance.

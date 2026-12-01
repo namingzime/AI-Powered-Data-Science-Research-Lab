@@ -1,9 +1,3 @@
-# Text Metrics Demo (App 2)
+# Text Metrics
 
-A standalone Streamlit example showing TF-IDF vectorization and cosine similarity on short, built-in sample sentences. It is an educational toy example, not a research pipeline.
-
-Run from the repository root:
-
-```bash
-streamlit run apps/text-metrics-demo/app.py
-```
+From the repository root, run `python -m streamlit run apps/text-metrics-demo/app.py --server.port 8502`. Select a built-in sample and compare word and adjacent-word-pair TF-IDF vectors using cosine similarity.

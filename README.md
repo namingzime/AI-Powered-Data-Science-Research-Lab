@@ -1,47 +1,31 @@
 # AI-Powered Data Science Research Lab
 
-A small, public starter repository with two independent educational demo apps and a root-level Kiro configuration.
+A reusable Streamlit page shell with two independent sample apps. **Data Profile** finds missing cells and repeated records. **Text Metrics** compares short passages with TF-IDF cosine similarity. Both run with synthetic examples and local computation.
 
-## Repository layout
+## Run the two apps
 
-```text
-.
-├── .kiro/                 # Kiro project guidance and demo spec
-├── apps/
-│   ├── data-profile-demo/ # App 1: inspect a small tabular dataset
-│   └── text-metrics-demo/ # App 2: explore basic text similarity
-├── docs/
-├── LICENSE
-├── requirements.txt
-└── README.md
-```
-
-## Quick start
-
-Use Python 3.10 or later.
+Requires Python 3.10 or newer. From the repository root:
 
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m streamlit run apps/data-profile-demo/app.py --server.port 8501
 ```
 
-Run either app independently from the repository root:
+In a second terminal at the repository root:
 
 ```bash
-streamlit run apps/data-profile-demo/app.py
-streamlit run apps/text-metrics-demo/app.py
+python -m streamlit run apps/text-metrics-demo/app.py --server.port 8502
 ```
 
-## Privacy and data policy
+Open http://localhost:8501 and http://localhost:8502.
 
-- The examples use generated, synthetic sample data only.
-- Do not commit private, confidential, personal, proprietary, or unpublished research data.
-- Do not add private paper code, manuscripts, drafts, results, credentials, API keys, or local datasets.
-- Local data and common generated files are excluded by `.gitignore`.
-- The `.kiro/` directory is intentionally tracked at the repository root.
+- **Data Profile:** Select **Quality stress test**. Expect 7 rows, 2 missing cells, and 2 rows in a duplicate group. Enable **Show flagged rows only** to see 4 records.
+- **Text Metrics:** Select **Duplicate text**. Expect 1.000 for the identical pair and 0.000 for the other two pairs. Switch to **Topic overlap** and change the token size to compare feature definitions.
 
-## License
+## Extend the template
 
-MIT. See [LICENSE](LICENSE).
+Copy either app folder, call `start_lab(title, lead)` from `lab_ui.py`, and replace the scenario controls and analysis. The root Streamlit config provides the theme. Each folder keeps its own entry point and sample inputs. The root [Kiro spec](.kiro/specs/public-demo-starter/) documents the use cases and acceptance criteria.
+
+## Data and license
+
+All examples are built in. The apps accept no external files or text and do not send sample data to a remote service. See [privacy notes](docs/PRIVACY.md) and the [MIT license](LICENSE).

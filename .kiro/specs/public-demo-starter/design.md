@@ -1,8 +1,3 @@
-# Design: Public Demo Starter
+# Design
 
-The repository has two independent Streamlit apps:
-
-- Data Profile Demo: displays a tiny in-memory pandas DataFrame, basic counts, numeric summary, and category counts.
-- Text Metrics Demo: computes TF-IDF cosine similarity for three editable text inputs.
-
-Both apps are intentionally self-contained. They do not load user files, persist entered content, call remote APIs, or use any research dataset.
+The shared `lab_ui.py` module provides a page header and consistent layout. Each app owns its sample data, controls and analysis. The Data Profile scenario injects two missing cells and repeats one complete record. The Text Metrics scenario selector loads a fixed three-passage corpus. Its token-size control refits the vectorizer before computing similarity.

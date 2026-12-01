@@ -1,37 +1,43 @@
-"""Standalone demo: TF-IDF similarity on built-in example sentences."""
+"""Explore TF-IDF similarity in built-in educational examples."""
 
+from pathlib import Path
+import sys
+
+import pandas as pd
 import streamlit as st
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-st.set_page_config(page_title="Text Metrics Demo", page_icon="📝")
-st.title("Text Metrics Demo")
-st.caption("App 2 of 2 · Small educational example; no uploaded text is stored")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from lab_ui import start_lab
 
-examples = [
-    "A team studies patterns in public economic data.",
-    "Researchers analyze trends in open financial datasets.",
-    "A recipe explains how to prepare vegetable soup.",
-]
+start_lab("Text Metrics", "See how shared terms change the similarity of short passages.")
 
-texts = []
-for index, sentence in enumerate(examples, start=1):
-    texts.append(
-        st.text_input(f"Sentence {index}", value=sentence, key=f"sentence_{index}")
-    )
+examples = {
+    "Topic overlap": [
+        "Researchers measure firm productivity with survey data",
+        "Survey data help researchers measure productivity",
+        "A recipe explains how to prepare vegetable soup",
+    ],
+    "Duplicate text": [
+        "Bird migration patterns vary across seasons",
+        "Bird migration patterns vary across seasons",
+        "A coastal observatory measures tides",
+    ],
+}
+scenario = st.radio("Sample texts", list(examples), horizontal=True)
+for index, sentence in enumerate(examples[scenario], start=1):
+    st.markdown(f"**Text {index}** · {sentence}")
 
-if st.button("Calculate cosine similarity", type="primary"):
-    if not any(text.strip() for text in texts):
-        st.warning("Enter at least one non-empty sentence.")
-    else:
-        matrix = TfidfVectorizer().fit_transform(texts)
-        scores = cosine_similarity(matrix)
-        st.subheader("Pairwise cosine similarity")
-        st.dataframe(
-            {
-                f"Sentence {i}": [round(float(value), 3) for value in row]
-                for i, row in enumerate(scores, start=1)
-            },
-            use_container_width=True,
-        )
-        st.caption("Scores are illustrative and depend on this tiny example corpus.")
+ngram = st.radio("Token size", ["Words", "Adjacent word pairs"], horizontal=True)
+vectorizer = TfidfVectorizer(ngram_range=(1, 1) if ngram == "Words" else (2, 2))
+vectors = vectorizer.fit_transform(examples[scenario])
+scores = cosine_similarity(vectors)
+labels = ["Text 1", "Text 2", "Text 3"]
+
+first_pair, second_pair, third_pair = st.columns(3)
+first_pair.metric("Text 1 vs. Text 2", f"{scores[0, 1]:.3f}")
+second_pair.metric("Text 1 vs. Text 3", f"{scores[0, 2]:.3f}")
+third_pair.metric("Text 2 vs. Text 3", f"{scores[1, 2]:.3f}")
+st.dataframe(pd.DataFrame(scores, index=labels, columns=labels).round(3), width="stretch")
+st.caption("TF-IDF cosine similarity reflects overlap in the selected tokens. A score of 1 indicates identical vectors.")
