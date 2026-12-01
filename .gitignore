@@ -1,0 +1,30 @@
+# Local environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Local data and generated outputs (never commit private datasets)
+data/
+datasets/
+private/
+outputs/
+artifacts/
+*.csv
+*.xlsx
+*.parquet
+*.sqlite
+*.db
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Keep the public Kiro project configuration tracked
+!.kiro/
+!.kiro/**
